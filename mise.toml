@@ -1,0 +1,23 @@
+[env]
+CC = "clang"
+CFLAGS = "-std=c23 -Wall -Wextra -Wpedantic -g"
+TARGET = "mycat"
+
+[tasks.build]
+description = "Compile the C program"
+run = "$CC $CFLAGS -o $TARGET main.c"
+sources = ["main.c"]
+outputs = ["mycat"]
+
+[tasks.run]
+description = "Build and run the program"
+depends = ["build"]
+run = "./$TARGET"
+
+[tasks.clean]
+description = "Remove compiled binaries"
+run = "rm -f $TARGET"
+
+[tasks.format]
+description = "Format C source files"
+run = "clang-format -i main.c"
