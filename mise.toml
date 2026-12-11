@@ -1,23 +1,28 @@
+[tools]
+go = "1.27.5"
+golangci-lint = "2.16.0"
+
 [env]
-CC = "clang"
-CFLAGS = "-std=c23 -Wall -Wextra -Wpedantic -g"
-TARGET = "mycat"
+GOTOOLCHAIN = "local"
+TARGET = "bin/mycat"
 
 [tasks.build]
-description = "Compile the C program"
-run = "$CC $CFLAGS -o $TARGET main.c"
-sources = ["main.c"]
-outputs = ["mycat"]
+description = "Compile the program"
+run = "go build -o $TARGET ."
 
 [tasks.run]
-description = "Build and run the program"
-depends = ["build"]
-run = "./$TARGET"
-
-[tasks.clean]
-description = "Remove compiled binaries"
-run = "rm -f $TARGET"
+description = "Run the program"
+run = "go run ."
 
 [tasks.format]
-description = "Format C source files"
-run = "clang-format -i main.c"
+description = "Format Go source files"
+run = "go fmt ./..."
+
+[tasks.lint]
+description = "Look for bugs"
+run = "golangci-lint run"
+
+
+[tasks.clean]
+description = "Remove the compiled binary"
+run = "rm -f $TARGET"
